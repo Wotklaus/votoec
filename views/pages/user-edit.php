@@ -55,6 +55,14 @@ $roleLabels = [
         <div class="mb-3"></div>
     <?php endif; ?>
 
+    <label for="password" class="form-label">Nueva contraseña</label>
+    <div class="input-group mb-1">
+        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+        <input type="password" class="form-control" id="password" name="password"
+               minlength="8" autocomplete="new-password">
+    </div>
+    <div class="form-text mb-3">Déjala vacía para conservar la actual. Mínimo 8 caracteres.</div>
+
     <button type="submit" class="btn btn-primary">Guardar</button>
     <a href="?page=users" class="btn btn-outline-secondary">Cancelar</a>
 </form>

@@ -69,14 +69,15 @@ final class UserDAO
             throw new InvalidArgumentException('Para actualizar un usuario se necesita su id.');
         }
 
-        $stmt = $this->pdo->prepare('SELECT id FROM update_user(:id, :name, :email, :role)');
+        $stmt = $this->pdo->prepare('SELECT id FROM update_user(:id, :name, :email, :role, :password)');
 
         try {
             $stmt->execute([
-                'id'    => $user->id,
-                'name'  => $user->name,
-                'email' => $user->email,
-                'role'  => $user->role,
+                'id'       => $user->id,
+                'name'     => $user->name,
+                'email'    => $user->email,
+                'role'     => $user->role,
+                'password' => $user->passwordHash, // null = conservar la actual
             ]);
         } catch (PDOException $e) {
             if ($e->getCode() === '23505') {

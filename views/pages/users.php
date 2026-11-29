@@ -61,8 +61,8 @@ $timezone = new DateTimeZone('America/Guayaquil');
                     <td>
                         <div class="d-flex gap-2">
                             <a href="?page=user-edit&amp;id=<?= htmlspecialchars((string) $user->id) ?>"
-                               class="btn btn-outline-primary btn-sm">
-                                <i class="bi bi-pencil"></i> Editar
+                               class="btn btn-warning btn-sm" title="Editar" aria-label="Editar">
+                                <i class="bi bi-pencil"></i>
                             </a>
 
                             <?php if ($user->id === $currentUserId): ?>
@@ -70,15 +70,15 @@ $timezone = new DateTimeZone('America/Guayaquil');
                             <?php elseif ($user->active): ?>
                                 <form method="post" action="?page=user-deactivate">
                                     <input type="hidden" name="id" value="<?= htmlspecialchars((string) $user->id) ?>">
-                                    <button type="submit" class="btn btn-outline-danger btn-sm">
-                                        <i class="bi bi-person-x"></i> Desactivar
+                                    <button type="submit" class="btn btn-danger btn-sm" title="Desactivar" aria-label="Desactivar">
+                                        <i class="bi bi-person-x"></i>
                                     </button>
                                 </form>
                             <?php else: ?>
                                 <form method="post" action="?page=user-activate">
                                     <input type="hidden" name="id" value="<?= htmlspecialchars((string) $user->id) ?>">
-                                    <button type="submit" class="btn btn-outline-success btn-sm">
-                                        <i class="bi bi-person-check"></i> Activar
+                                    <button type="submit" class="btn btn-success btn-sm" title="Activar" aria-label="Activar">
+                                        <i class="bi bi-person-check"></i>
                                     </button>
                                 </form>
                             <?php endif; ?>

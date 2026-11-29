@@ -33,6 +33,7 @@ final class UserController
         $name = trim((string) ($_POST['name'] ?? ''));
         $email = strtolower(trim((string) ($_POST['email'] ?? '')));
         $role = (string) ($_POST['role'] ?? '');
+        $password = (string) ($_POST['password'] ?? '');
 
         $errors = [];
 
@@ -47,6 +48,9 @@ final class UserController
         } elseif ($id === $adminId && $role !== 'admin') {
             $errors[] = 'No puedes quitarte el rol de administrador.';
         }
+        if ($password !== '' && strlen($password) < 8) {
+            $errors[] = 'La nueva contraseña debe tener al menos 8 caracteres.';
+        }
 
         if ($errors === []) {
             try {
@@ -55,6 +59,7 @@ final class UserController
                     name: $name,
                     email: $email,
                     role: $role,
+                    passwordHash: $password === '' ? null : password_hash($password, PASSWORD_DEFAULT),
                 ));
 
                 if (!$updated) {

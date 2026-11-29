@@ -75,12 +75,17 @@ FROM users AS u
 WHERE u.id = p_id;
 $$;
 
--- Actualiza nombre, email y rol. Devuelve el id, o ninguna fila si el usuario no existe.
+-- La firma cambió (antes 4 parámetros): se borra la versión anterior para no dejar dos funciones.
+DROP FUNCTION IF EXISTS update_user(INTEGER, VARCHAR, VARCHAR, VARCHAR);
+
+-- Actualiza nombre, email, rol y, si se envía, la contraseña (NULL = conservar la actual).
+-- Devuelve el id, o ninguna fila si el usuario no existe.
 CREATE OR REPLACE FUNCTION update_user(
-    p_id    INTEGER,
-    p_name  VARCHAR,
-    p_email VARCHAR,
-    p_role  VARCHAR
+    p_id       INTEGER,
+    p_name     VARCHAR,
+    p_email    VARCHAR,
+    p_role     VARCHAR,
+    p_password VARCHAR DEFAULT NULL
 )
     RETURNS TABLE (
                       id INTEGER
@@ -91,6 +96,7 @@ UPDATE users AS u
 SET name       = p_name,
     email      = p_email,
     role       = p_role,
+    password   = COALESCE(p_password, u.password),
     updated_at = now()
 WHERE u.id = p_id
 RETURNING u.id;

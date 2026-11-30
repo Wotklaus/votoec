@@ -140,6 +140,17 @@ final class UserDAO
             role: $row['role'],
             active: (bool) $row['active'],
             passwordHash: $row['password'],
+            lockedUntil: $row['locked_until'] !== null ? new DateTimeImmutable($row['locked_until']) : null,
         );
+    }
+
+    public function registerFailedLogin(int $id): void
+    {
+        $this->pdo->prepare('SELECT register_failed_login(:id)')->execute(['id' => $id]);
+    }
+
+    public function resetFailedLogins(int $id): void
+    {
+        $this->pdo->prepare('SELECT reset_failed_logins(:id)')->execute(['id' => $id]);
     }
 }

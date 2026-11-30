@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace VotoEC\Controllers;
 
+use DateTimeImmutable;
 use VotoEC\Models\DAO\DuplicateEmailException;
 use VotoEC\Models\DAO\UserDAO;
 use VotoEC\Models\Database;
@@ -64,17 +65,30 @@ final class AuthController
             $this->redirect('?page=login', errors: ['Ingresa tu email y contraseña.']);
         }
 
-        $user = $this->dao()->findForLogin($email);
+        $dao = $this->dao();
+        $user = $dao->findForLogin($email);
 
-        $passwordOk = password_verify($password, $user?->passwordHash ?? self::DUMMY_HASH);
+        $locked = $user?->lockedUntil !== null && $user->lockedUntil > new DateTimeImmutable();
 
-        if ($user === null || !$passwordOk) {
+        // Sin usuario o bloqueado: se verifica contra el hash falso para que tarde lo mismo.
+        $hash = ($user === null || $locked) ? self::DUMMY_HASH : $user->passwordHash;
+        $passwordOk = password_verify($password, $hash);
+
+        // Bloqueado: no se suma otro fallo, para no alargar el bloqueo.
+        if ($user === null || $locked) {
+            $this->redirect('?page=login', errors: ['Credenciales incorrectas']);
+        }
+
+        if (!$passwordOk) {
+            $dao->registerFailedLogin($user->id);
             $this->redirect('?page=login', errors: ['Credenciales incorrectas']);
         }
 
         if (!$user->active) {
             $this->redirect('?page=login', errors: ['Tu cuenta está desactivada.']);
         }
+
+        $dao->resetFailedLogins($user->id);
 
         session_regenerate_id(true);
         unset($_SESSION['csrf_token']);

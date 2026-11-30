@@ -8,7 +8,7 @@ unset($_SESSION['errors']);
 <h1>Ingresar</h1>
 
 <?php foreach ($errors as $error): ?>
-    <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+    <div class="alert alert-danger"><?= e($error) ?></div>
 <?php endforeach; ?>
 
 <form method="post" action="?page=login" class="col-md-6">

@@ -34,13 +34,13 @@ if ($currentUser === null) {
         <ul class="navbar-nav ms-auto align-items-lg-center">
             <?php foreach ($menu as $key => $label): ?>
                 <li class="nav-item">
-                    <a class="nav-link <?= $page === $key ? 'active' : '' ?>" href="?page=<?= $key ?>"><?= $label ?></a>
+                    <a class="nav-link <?= $page === $key ? 'active' : '' ?>" href="?page=<?= e($key) ?>"><?= e($label) ?></a>
                 </li>
             <?php endforeach; ?>
             <?php if ($currentUser !== null): ?>
                 <li class="nav-item">
                     <span class="navbar-text ms-lg-3">
-                        <i class="bi bi-person-circle"></i> <?= htmlspecialchars($currentUser['name']) ?>
+                        <i class="bi bi-person-circle"></i> <?= e($currentUser['name']) ?>
                     </span>
                 </li>
                 <li class="nav-item">

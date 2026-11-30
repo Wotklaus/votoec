@@ -20,11 +20,11 @@ $timezone = new DateTimeZone('America/Guayaquil');
 <h1>Usuarios</h1>
 
 <?php if ($success !== null): ?>
-    <div class="alert alert-success"><?= htmlspecialchars($success) ?></div>
+    <div class="alert alert-success"><?= e($success) ?></div>
 <?php endif; ?>
 
 <?php foreach ($errors as $error): ?>
-    <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+    <div class="alert alert-danger"><?= e($error) ?></div>
 <?php endforeach; ?>
 
 <?php if ($users === []): ?>
@@ -46,10 +46,10 @@ $timezone = new DateTimeZone('America/Guayaquil');
             <tbody>
             <?php foreach ($users as $user): ?>
                 <tr>
-                    <td><?= htmlspecialchars((string) $user->id) ?></td>
-                    <td><?= htmlspecialchars($user->name) ?></td>
-                    <td><?= htmlspecialchars($user->email) ?></td>
-                    <td><?= htmlspecialchars($roleLabels[$user->role] ?? $user->role) ?></td>
+                    <td><?= e((string) $user->id) ?></td>
+                    <td><?= e($user->name) ?></td>
+                    <td><?= e($user->email) ?></td>
+                    <td><?= e($roleLabels[$user->role] ?? $user->role) ?></td>
                     <td>
                         <?php if ($user->active): ?>
                             <span class="badge text-bg-success">Activo</span>
@@ -57,10 +57,10 @@ $timezone = new DateTimeZone('America/Guayaquil');
                             <span class="badge text-bg-secondary">Inactivo</span>
                         <?php endif; ?>
                     </td>
-                    <td><?= htmlspecialchars($user->createdAt->setTimezone($timezone)->format('d/m/Y H:i')) ?></td>
+                    <td><?= e($user->createdAt->setTimezone($timezone)->format('d/m/Y H:i')) ?></td>
                     <td>
                         <div class="d-flex gap-2">
-                            <a href="?page=user-edit&amp;id=<?= htmlspecialchars((string) $user->id) ?>"
+                            <a href="?page=user-edit&amp;id=<?= e((string) $user->id) ?>"
                                class="btn btn-warning btn-sm" title="Editar" aria-label="Editar">
                                 <i class="bi bi-pencil"></i>
                             </a>
@@ -69,14 +69,14 @@ $timezone = new DateTimeZone('America/Guayaquil');
                                 <span class="badge text-bg-info align-self-center">Tú</span>
                             <?php elseif ($user->active): ?>
                                 <form method="post" action="?page=user-deactivate">
-                                    <input type="hidden" name="id" value="<?= htmlspecialchars((string) $user->id) ?>">
+                                    <input type="hidden" name="id" value="<?= e((string) $user->id) ?>">
                                     <button type="submit" class="btn btn-danger btn-sm" title="Desactivar" aria-label="Desactivar">
                                         <i class="bi bi-person-x"></i>
                                     </button>
                                 </form>
                             <?php else: ?>
                                 <form method="post" action="?page=user-activate">
-                                    <input type="hidden" name="id" value="<?= htmlspecialchars((string) $user->id) ?>">
+                                    <input type="hidden" name="id" value="<?= e((string) $user->id) ?>">
                                     <button type="submit" class="btn btn-success btn-sm" title="Activar" aria-label="Activar">
                                         <i class="bi bi-person-check"></i>
                                     </button>

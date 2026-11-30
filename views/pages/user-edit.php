@@ -18,22 +18,22 @@ $roleLabels = [
 <h1>Editar usuario</h1>
 
 <?php foreach ($errors as $error): ?>
-    <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+    <div class="alert alert-danger"><?= e($error) ?></div>
 <?php endforeach; ?>
 
-<form method="post" action="?page=user-edit&amp;id=<?= htmlspecialchars((string) $editUser->id) ?>" class="col-md-6">
+<form method="post" action="?page=user-edit&amp;id=<?= e((string) $editUser->id) ?>" class="col-md-6">
     <label for="name" class="form-label">Nombre</label>
     <div class="input-group mb-3">
         <span class="input-group-text"><i class="bi bi-person"></i></span>
         <input type="text" class="form-control" id="name" name="name"
-               value="<?= htmlspecialchars($editUser->name) ?>" maxlength="100" required>
+               value="<?= e($editUser->name) ?>" maxlength="100" required>
     </div>
 
     <label for="email" class="form-label">Email</label>
     <div class="input-group mb-3">
         <span class="input-group-text"><i class="bi bi-envelope"></i></span>
         <input type="email" class="form-control" id="email" name="email"
-               value="<?= htmlspecialchars($editUser->email) ?>" maxlength="255" required>
+               value="<?= e($editUser->email) ?>" maxlength="255" required>
     </div>
 
     <label for="role" class="form-label">Rol</label>
@@ -41,8 +41,8 @@ $roleLabels = [
         <span class="input-group-text"><i class="bi bi-shield"></i></span>
         <select class="form-select" id="role" name="role" <?= $isSelf ? 'disabled' : '' ?>>
             <?php foreach ($roleLabels as $value => $label): ?>
-                <option value="<?= htmlspecialchars($value) ?>" <?= $editUser->role === $value ? 'selected' : '' ?>>
-                    <?= htmlspecialchars($label) ?>
+                <option value="<?= e($value) ?>" <?= $editUser->role === $value ? 'selected' : '' ?>>
+                    <?= e($label) ?>
                 </option>
             <?php endforeach; ?>
         </select>

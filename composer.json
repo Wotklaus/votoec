@@ -8,7 +8,10 @@
     "autoload": {
         "psr-4": {
             "VotoEC\\": "src/"
-        }
+        },
+        "files": [
+            "src/helpers.php"
+        ]
     },
     "autoload-dev": {
         "psr-4": {

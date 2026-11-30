@@ -6,11 +6,11 @@ unset($_SESSION['errors'], $_SESSION['success']);
 <h1>Registro</h1>
 
 <?php if ($success): ?>
-    <div class="alert alert-success"><?= $success ?></div>
+    <div class="alert alert-success"><?= e($success) ?></div>
 <?php endif; ?>
 
 <?php foreach ($errors as $error): ?>
-    <div class="alert alert-danger"><?= $error ?></div>
+    <div class="alert alert-danger"><?= e($error) ?></div>
 <?php endforeach; ?>
 
 <form method="post" action="?page=register" class="col-md-6">

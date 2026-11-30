@@ -14,6 +14,7 @@ unset($_SESSION['errors'], $_SESSION['success']);
 <?php endforeach; ?>
 
 <form method="post" action="?page=register" class="col-md-6">
+    <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
     <label for="name" class="form-label">Nombre</label>
     <div class="input-group mb-3">
         <span class="input-group-text"><i class="bi bi-person"></i></span>

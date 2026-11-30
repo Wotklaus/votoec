@@ -22,6 +22,7 @@ $roleLabels = [
 <?php endforeach; ?>
 
 <form method="post" action="?page=user-edit&amp;id=<?= e((string) $editUser->id) ?>" class="col-md-6">
+    <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
     <label for="name" class="form-label">Nombre</label>
     <div class="input-group mb-3">
         <span class="input-group-text"><i class="bi bi-person"></i></span>

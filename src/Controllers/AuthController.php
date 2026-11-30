@@ -77,6 +77,7 @@ final class AuthController
         }
 
         session_regenerate_id(true);
+        unset($_SESSION['csrf_token']);
 
         $_SESSION['user'] = [
             'id'   => $user->id,
@@ -125,6 +126,7 @@ final class AuthController
         if ($user === null || !$user->active) {
             $_SESSION = [];
             session_regenerate_id(true);
+            unset($_SESSION['csrf_token']);
 
             $this->redirect('?page=login', errors: ['Tu sesión se cerró porque tu cuenta ya no está activa.']);
         }
@@ -132,6 +134,7 @@ final class AuthController
         // Si cambian los permisos, el ID de sesión también cambia (igual que al ingresar).
         if ($user->role !== $sessionUser['role']) {
             session_regenerate_id(true);
+            unset($_SESSION['csrf_token']);
         }
 
         $_SESSION['user']['name'] = $user->name;

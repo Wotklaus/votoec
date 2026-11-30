@@ -69,6 +69,7 @@ $timezone = new DateTimeZone('America/Guayaquil');
                                 <span class="badge text-bg-info align-self-center">Tú</span>
                             <?php elseif ($user->active): ?>
                                 <form method="post" action="?page=user-deactivate">
+                                    <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                                     <input type="hidden" name="id" value="<?= e((string) $user->id) ?>">
                                     <button type="submit" class="btn btn-danger btn-sm" title="Desactivar" aria-label="Desactivar">
                                         <i class="bi bi-person-x"></i>
@@ -76,6 +77,7 @@ $timezone = new DateTimeZone('America/Guayaquil');
                                 </form>
                             <?php else: ?>
                                 <form method="post" action="?page=user-activate">
+                                    <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                                     <input type="hidden" name="id" value="<?= e((string) $user->id) ?>">
                                     <button type="submit" class="btn btn-success btn-sm" title="Activar" aria-label="Activar">
                                         <i class="bi bi-person-check"></i>

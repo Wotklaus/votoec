@@ -12,6 +12,7 @@ unset($_SESSION['errors']);
 <?php endforeach; ?>
 
 <form method="post" action="?page=login" class="col-md-6">
+    <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
     <label for="email" class="form-label">Email</label>
     <div class="input-group mb-3">
         <span class="input-group-text"><i class="bi bi-envelope"></i></span>

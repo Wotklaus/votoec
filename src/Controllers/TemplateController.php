@@ -18,8 +18,11 @@ class TemplateController
 
         $page = $_GET['page'] ?? 'home';
         $isPost = $_SERVER['REQUEST_METHOD'] === 'POST';
+        $csrfToken = $_POST['csrf_token'] ?? null;
 
-        if ($isPost && in_array($page, $actions, true)) {
+        if ($isPost && !csrf_valid(is_string($csrfToken) ? $csrfToken : null)) {
+            $page = $this->forbidden();
+        } elseif ($isPost && in_array($page, $actions, true)) {
             $page = $this->handleAction($page);
         } elseif (!in_array($page, $pages, true)) {
             $page = $this->notFound();

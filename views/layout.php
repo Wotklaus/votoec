@@ -45,6 +45,7 @@ if ($currentUser === null) {
                 </li>
                 <li class="nav-item">
                     <form method="post" action="?page=logout" class="ms-lg-3">
+                        <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                         <button type="submit" class="btn btn-outline-light btn-sm">Salir</button>
                     </form>
                 </li>

@@ -153,4 +153,10 @@ final class UserDAO
     {
         $this->pdo->prepare('SELECT reset_failed_logins(:id)')->execute(['id' => $id]);
     }
+
+    public function updatePasswordHash(int $id, string $hash): void
+    {
+        $this->pdo->prepare('SELECT update_user_password_hash(:id, :hash)')
+            ->execute(['id' => $id, 'hash' => $hash]);
+    }
 }

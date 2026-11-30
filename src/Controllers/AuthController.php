@@ -84,6 +84,11 @@ final class AuthController
             $this->redirect('?page=login', errors: ['Credenciales incorrectas']);
         }
 
+        // Si el hash usa un algoritmo o cost antiguo, se rehace ahora que tenemos la contraseña en claro.
+        if (password_needs_rehash($user->passwordHash, PASSWORD_DEFAULT)) {
+            $dao->updatePasswordHash($user->id, password_hash($password, PASSWORD_DEFAULT));
+        }
+
         if (!$user->active) {
             $this->redirect('?page=login', errors: ['Tu cuenta está desactivada.']);
         }

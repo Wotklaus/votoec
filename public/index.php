@@ -20,6 +20,17 @@ header('X-Frame-Options: DENY');
 
 Dotenv::createImmutable(__DIR__ . '/..')->load();
 
+ini_set('session.use_strict_mode', '1');
+
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path'     => '/',
+    'secure'   => ($_SERVER['HTTPS'] ?? '') === 'on',
+    'httponly' => true,
+    'samesite' => 'Lax',
+]);
+
+
 session_start();
 
 (new TemplateController())->render();
